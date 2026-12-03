@@ -1,0 +1,11 @@
+# Test dependencies — install alongside backend requirements
+pytest>=8.0
+pytest-asyncio>=0.23
+httpx>=0.28
+anyio>=4.0
+PyJWT>=2.10.0
+passlib[bcrypt]>=1.7.4
+pydantic>=2.9.0
+pydantic-settings>=2.5.0
+# Reporting
+pytest-html>=4.0

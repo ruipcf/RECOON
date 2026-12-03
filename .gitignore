@@ -1,0 +1,49 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.pyc
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Node.js
+node_modules/
+.next/
+.npm/
+*.tsbuildinfo
+out/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Test / coverage
+test-results/
+playwright-report/
+.coverage
+coverage/
+htmlcov/
+.pytest_cache/
+
+# Runtime data
+faiss_index/
+knowledge/
+scan_results/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

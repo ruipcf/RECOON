@@ -1,0 +1,154 @@
+# Kali apt packages for NyxStrike AI
+# Lines starting with # are ignored
+# Packages not found in the current mirror are skipped automatically
+
+# ── Python & build essentials ─────────────────────────────────────────────────
+python3
+python3-pip
+python3-venv
+python3-dev
+gcc
+g++
+make
+libssl-dev
+libffi-dev
+libxml2-dev
+libxslt1-dev
+zlib1g-dev
+libjpeg-dev
+libpq-dev
+libpcap-dev
+libgd-dev
+
+# ── Core utilities ────────────────────────────────────────────────────────────
+curl
+wget
+git
+procps
+tmux
+ca-certificates
+unzip
+tar
+vim-common
+ruby
+ruby-dev
+netcat-traditional
+netcat-openbsd
+socat
+proxychains4
+tor
+autoconf
+automake
+libtool
+
+# ── Network scanning ──────────────────────────────────────────────────────────
+nmap
+masscan
+arp-scan
+nbtscan
+tcpdump
+tshark
+traceroute
+whois
+net-tools
+iproute2
+iputils-ping
+dnsutils
+wireshark
+
+# ── DNS / OSINT recon ─────────────────────────────────────────────────────────
+amass
+subfinder
+assetfinder
+massdns
+dnsenum
+fierce
+theharvester
+recon-ng
+sublist3r
+spiderfoot
+
+# ── SMB / Active Directory ────────────────────────────────────────────────────
+enum4linux
+enum4linux-ng
+smbmap
+smbclient
+samba-common-bin
+netexec
+evil-winrm
+impacket-scripts
+ldap-utils
+
+# ── Web application ───────────────────────────────────────────────────────────
+nikto
+dirb
+gobuster
+gospider
+ffuf
+wfuzz
+wafw00f
+whatweb
+wpscan
+joomscan
+commix
+dotdotpwn
+xsser
+sqlmap
+nuclei
+zaproxy
+hurl
+testssl.sh
+
+# ── Exploitation ──────────────────────────────────────────────────────────────
+exploitdb
+responder
+
+# ── Password / brute-force ────────────────────────────────────────────────────
+hydra
+john
+hashcat
+hashcat-utils
+medusa
+patator
+hashid
+ophcrack
+
+# ── Binary analysis ───────────────────────────────────────────────────────────
+gdb
+gdb-multiarch
+binwalk
+radare2
+checksec
+binutils
+ghidra
+
+# ── Forensics & steganography ─────────────────────────────────────────────────
+foremost
+testdisk
+sleuthkit
+autopsy
+libimage-exiftool-perl
+steghide
+scalpel
+bulk-extractor
+
+# ── WiFi ──────────────────────────────────────────────────────────────────────
+aircrack-ng
+reaver
+hcxdumptool
+hcxtools
+wifite
+mdk4
+kismet
+
+# ── Database ──────────────────────────────────────────────────────────────────
+default-mysql-client
+sqlite3
+
+# ── Missing tools ─────────────────────────────────────────────────────────────
+xxd
+bettercap
+
+# ── Web automation (Selenium) ─────────────────────────────────────────────────
+chromium
+chromium-driver

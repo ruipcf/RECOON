@@ -1,0 +1,16 @@
+# Go-based security tools – one package path per line
+# Installed with: go install -v <pkg>@latest
+github.com/projectdiscovery/katana/cmd/katana@latest
+github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
+github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
+github.com/projectdiscovery/httpx/cmd/httpx@latest
+github.com/hahwul/dalfox/v2@latest
+github.com/tomnomnom/waybackurls@latest
+github.com/lc/gau/v2/cmd/gau@latest
+github.com/hakluke/hakrawler@latest
+github.com/tomnomnom/qsreplace@latest
+github.com/tomnomnom/anew@latest
+github.com/jaeles-project/jaeles@latest
+github.com/tomnomnom/gf@latest
+github.com/projectdiscovery/cvemap/cmd/cvemap@latest
+github.com/projectdiscovery/shuffledns/cmd/shuffledns@latest

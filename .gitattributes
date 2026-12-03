@@ -1,0 +1,9 @@
+# Force LF line endings on all text files
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.gif binary
+*.jpg binary
+*.jpeg binary
+*.ico binary

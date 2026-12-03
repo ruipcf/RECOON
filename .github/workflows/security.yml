@@ -1,0 +1,100 @@
+name: Security Scan & Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  # ─── Static analysis ─────────────────────────────────────────────────────────
+
+  python-scan:
+    name: pip-audit + Bandit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: pip-audit (dependency CVEs)
+        run: |
+          pip install pip-audit
+          pip-audit -r backend/requirements.txt
+
+      - name: Bandit (Python SAST)
+        run: |
+          pip install bandit
+          bandit -r backend/app/ -ll
+
+  trivy:
+    name: Trivy (Docker + filesystem)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Trivy filesystem scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: fs
+          scan-ref: backend/
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+
+  # ─── Unit tests (no running server needed) ───────────────────────────────────
+
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies
+        run: |
+          pip install -r backend/requirements.txt
+          pip install -r tests/requirements-test.txt
+
+      - name: Run unit tests
+        working-directory: tests
+        run: |
+          pytest unit/ -v \
+            --tb=short \
+            --html=unit-report.html \
+            --self-contained-html
+        env:
+          PYTHONPATH: ${{ github.workspace }}/backend
+
+      - name: Upload unit test report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-test-report
+          path: tests/unit-report.html
+
+  # ─── Aggregate test results ───────────────────────────────────────────────────
+
+  test-summary:
+    name: Test Summary
+    runs-on: ubuntu-latest
+    needs: [python-scan, trivy, unit-tests]
+    if: always()
+    steps:
+      - name: Check all jobs passed
+        run: |
+          echo "=== RECOON Security & Test Suite Results ==="
+          echo "pip-audit + Bandit : ${{ needs.python-scan.result }}"
+          echo "Trivy scan         : ${{ needs.trivy.result }}"
+          echo "Unit tests         : ${{ needs.unit-tests.result }}"
+          echo ""
+          if [[ "${{ needs.python-scan.result }}" != "success" || \
+                "${{ needs.trivy.result }}" != "success" || \
+                "${{ needs.unit-tests.result }}" != "success" ]]; then
+            echo "FAILED: One or more jobs did not succeed."
+            exit 1
+          fi
+          echo "All checks passed."

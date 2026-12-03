@@ -1,0 +1,19 @@
+# Extra security tools installed system-wide (outside the project venv)
+arjun
+paramspider
+sherlock-project
+shodan
+ropper
+kube-hunter
+bloodhound
+ldapdomaindump
+autorecon
+impacket
+spiderfoot
+censys
+prowler
+pwndbg
+pacu
+parsero
+scoutsuite
+cloudmapper

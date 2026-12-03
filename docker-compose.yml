@@ -1,0 +1,168 @@
+# RECOON - Research Environment for Cyber Offensive Operations on Networks
+services:
+
+  # ==========================================================================
+  # PostgreSQL Database
+  # ==========================================================================
+  postgres:
+    image: postgres:17-alpine
+    container_name: recoon-postgres
+    restart: unless-stopped
+    environment:
+    # change in production
+      - POSTGRES_USER=recoon
+      - POSTGRES_PASSWORD=recoon_secret
+      - POSTGRES_DB=recoon
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - recoon-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recoon"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  # ==========================================================================
+  # RECOON Backend - FastAPI
+  # ==========================================================================
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: recoon-backend
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://recoon:recoon_secret@postgres:5432/recoon
+      # change in production
+      - JWT_SECRET_KEY=recoon-jwt-secret-change-in-production
+      - CORS_ORIGINS=["http://localhost:3000","http://frontend:3000"]
+      - DEBUG=false
+      - PYTHONUNBUFFERED=1
+      - NYXSTRIKE_SERVER_URL=http://kali:8888
+    volumes:
+      - scan-results:/app/scan_results
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - recoon-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kali:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+
+  # ==========================================================================
+  # RECOON Frontend - Next.js
+  # ==========================================================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_NYXSTRIKE_URL: http://localhost:8888
+    container_name: recoon-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - BACKEND_URL=http://backend:8000
+    networks:
+      - recoon-network
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  # ==========================================================================
+  # Kali Linux + NyxStrike Community — Tool Execution Engine
+  # ==========================================================================
+  kali:
+    build:
+      context: ./docker/kali
+      dockerfile: Dockerfile
+    image: recoon-kali:latest
+    container_name: recoon-kali
+    restart: unless-stopped
+    ports:
+      - "8888:8888"
+    environment:
+      - NYXSTRIKE_HOST=0.0.0.0
+      - NYXSTRIKE_PORT=8888
+      - NYXSTRIKE_PROXY_PORT=8889
+      - NYXSTRIKE_DATA_DIR=/opt/nyxstrike/.nyxstrike_data
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/opt/recoon-filters
+      - FASTMCP_TRANSPORT=streamable-http
+      - FASTMCP_HOST=0.0.0.0
+      - FASTMCP_PORT=8090
+    volumes:
+      - nyxstrike-data:/opt/nyxstrike/.nyxstrike_data
+      - scan-results:/scans
+      - ./docker/kali/sitecustomize.py:/opt/recoon-filters/sitecustomize.py:ro
+    networks:
+      - recoon-network
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    security_opt:
+      - no-new-privileges:false
+    shm_size: "256m"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8888/health && nc -z localhost 8090"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 1G
+
+# ==========================================================================
+# Networks
+# ==========================================================================
+networks:
+  recoon-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+# ==========================================================================
+# Volumes
+# ==========================================================================
+volumes:
+  postgres-data:
+    driver: local
+  scan-results:
+    driver: local
+  nyxstrike-data:
+    driver: local

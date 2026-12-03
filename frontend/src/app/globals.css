@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 15, 23, 42;
+  --background-end-rgb: 2, 6, 23;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+  min-height: 100vh;
+}
+
+/* ── Light theme overrides ─────────────────────────────────────────────────── */
+.light-theme {
+  --foreground-rgb: 15, 23, 42;
+  --background-start-rgb: 248, 250, 252;
+  --background-end-rgb: 241, 245, 249;
+}
+
+/* Backgrounds */
+.light-theme .bg-dark-100  { background-color: #e9eef5 !important; }
+.light-theme .bg-dark-200  { background-color: #f4f7fb !important; }
+.light-theme .bg-dark-300  { background-color: #dde4ee !important; }
+.light-theme .bg-slate-900 { background-color: #edf1f7 !important; }
+.light-theme .bg-slate-800 { background-color: #ffffff !important; }
+.light-theme .bg-slate-700 { background-color: #e9eef5 !important; }
+.light-theme .bg-slate-600 { background-color: #d1d9e6 !important; }
+
+/* Hover backgrounds */
+.light-theme .hover\:bg-slate-800:hover { background-color: #edf1f7 !important; }
+.light-theme .hover\:bg-slate-700:hover { background-color: #dde4ee !important; }
+.light-theme .hover\:bg-slate-600:hover { background-color: #c8d2e2 !important; }
+
+/* Borders */
+.light-theme .border-slate-700 { border-color: #c5cedc !important; }
+.light-theme .border-slate-600 { border-color: #9aaaba !important; }
+.light-theme .divide-slate-700 > * + * { border-color: #c5cedc !important; }
+
+/* Text */
+.light-theme .text-white    { color: #0f172a !important; }
+.light-theme .text-slate-100 { color: #1e293b !important; }
+.light-theme .text-slate-200 { color: #1e293b !important; }
+.light-theme .text-slate-300 { color: #334155 !important; }
+.light-theme .text-slate-400 { color: #4b5e73 !important; }
+.light-theme .text-slate-500 { color: #607080 !important; }
+.light-theme .hover\:text-white:hover { color: #0f172a !important; }
+
+/* Form controls */
+.light-theme input[type="text"],
+.light-theme input[type="password"],
+.light-theme textarea,
+.light-theme select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #9aaaba !important;
+  color-scheme: light;
+}
+.light-theme input::placeholder,
+.light-theme textarea::placeholder { color: #7f96ac !important; }
+.light-theme input:focus,
+.light-theme textarea:focus,
+.light-theme select:focus { border-color: #6366f1 !important; }
+
+/* Sidebar tab nav active state */
+.light-theme .border-b-2.border-primary-500 { border-bottom-color: #6366f1 !important; }
+
+/* Toggle knob — keep white so it stays visible */
+.light-theme .bg-white { background-color: #ffffff !important; }
+
+/* Scrollbar for light mode */
+.light-theme ::-webkit-scrollbar-track { background: #dde4ee; }
+.light-theme ::-webkit-scrollbar-thumb { background: #9aaaba; }
+.light-theme ::-webkit-scrollbar-thumb:hover { background: #607080; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Arcade font for RECOON brand name */
+.font-arcade {
+  font-family: var(--font-arcade), monospace;
+}
+
+/* Chat message animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-enter {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Loading dots animation */
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+.loading-dot {
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.loading-dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.loading-dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
